@@ -20,7 +20,7 @@ pipeline {
         }
 
         stage('Unit Test') {
-            steps { sh 'CI=true npm test -- --passWithNoTests' }
+            steps { sh 'CI=true npm test -- --passWithNoTests --coverage.enabled --coverage.reporter=lcov' }
         }
 
         stage('Build') {
