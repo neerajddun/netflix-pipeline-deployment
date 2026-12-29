@@ -1,7 +1,8 @@
 import { useState, useRef } from "react";
 import { styled } from "@mui/material/styles";
 import InputBase from "@mui/material/InputBase";
-import SearchIcon from "@mui/icons-material/Search";
+import SearchIconModule from "@mui/icons-material/Search";
+const SearchIcon = (SearchIconModule as any).default ?? SearchIconModule;
 
 const Search = styled("div")(({ theme }) => ({
   position: "relative",
@@ -68,3 +69,4 @@ export default function SearchBox() {
     </Search>
   );
 }
+

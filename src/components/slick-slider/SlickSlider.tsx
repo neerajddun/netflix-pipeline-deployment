@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
-import Slider, { Settings } from "react-slick";
+import SliderModule, { Settings } from "react-slick";
+const Slider = (SliderModule as any).default ?? SliderModule;
 import { motion } from "framer-motion";
 
 import { styled, Theme, useTheme } from "@mui/material/styles";
@@ -67,7 +68,7 @@ interface SlickSliderProps {
   handleNext: (page: number) => void;
 }
 export default function SlickSlider({ data, genre }: SlickSliderProps) {
-  const sliderRef = useRef<Slider>(null);
+  const sliderRef = useRef<any>(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [showExplore, setShowExplore] = useState(false);
   const [isEnd, setIsEnd] = useState(false);
@@ -204,3 +205,4 @@ export default function SlickSlider({ data, genre }: SlickSliderProps) {
     </Box>
   );
 }
+

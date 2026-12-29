@@ -74,6 +74,23 @@ pipeline {
             }
         }
 
+        stage('Verify TMDB Credential') {
+            steps {
+                withCredentials([
+                    string(credentialsId: 'tmdb-api-key', variable: 'TMDB_KEY')
+                ]) {
+                    sh '''
+                        if [ -n "$TMDB_KEY" ]; then
+                            echo "SUCCESS: TMDB key is available"
+                        else
+                            echo "ERROR: TMDB key is empty"
+                            exit 1
+                        fi
+                    '''
+                }
+            }
+        }
+
         stage('Docker Image') {
             steps {
                 withCredentials([string(credentialsId: 'tmdb-api-key', variable: 'TMDB_KEY')]) {

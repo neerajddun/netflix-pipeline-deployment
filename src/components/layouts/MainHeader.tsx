@@ -6,7 +6,8 @@ import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import Menu from "@mui/material/Menu";
-import MenuIcon from "@mui/icons-material/Menu";
+import MenuIconModule from "@mui/icons-material/Menu";
+const MenuIcon = (MenuIconModule as any).default ?? MenuIconModule;
 import Avatar from "@mui/material/Avatar";
 import Tooltip from "@mui/material/Tooltip";
 import MenuItem from "@mui/material/MenuItem";
@@ -165,3 +166,4 @@ const MainHeader = () => {
   );
 };
 export default MainHeader;
+
