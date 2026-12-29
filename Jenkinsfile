@@ -32,7 +32,15 @@ pipeline {
                 script {
                     def scannerHome = tool 'SonarQube'
                     withSonarQubeEnv('SonarQube') {
-                        sh "${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=netflix-project -Dsonar.sources=src"
+                        sh """
+                            ${scannerHome}/bin/sonar-scanner \\
+                            -Dsonar.projectKey=netflix-project \\
+                            -Dsonar.sources=src \\
+                            -Dsonar.tests=src \\
+                            '-Dsonar.test.inclusions=**/*.test.ts,**/*.test.tsx' \\
+                            '-Dsonar.exclusions=**/*.test.ts,**/*.test.tsx' \\
+                            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+                        """
                     }
                 }
             }
