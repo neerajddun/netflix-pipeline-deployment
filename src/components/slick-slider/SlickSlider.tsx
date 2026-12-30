@@ -1,6 +1,5 @@
 import { useState, useRef } from "react";
 import SliderModule, { Settings } from "react-slick";
-const Slider = (SliderModule as any).default ?? SliderModule;
 import { motion } from "framer-motion";
 
 import { styled, Theme, useTheme } from "@mui/material/styles";
@@ -16,6 +15,8 @@ import { varFadeIn } from "src/components/animate/variants/fade/FadeIn";
 import { CustomGenre, Genre } from "src/types/Genre";
 import { Movie } from "src/types/Movie";
 import { PaginatedMovieResult } from "src/types/Common";
+
+const Slider = (SliderModule as any).default ?? SliderModule;
 
 const RootStyle = styled("div")(() => ({
   position: "relative",
